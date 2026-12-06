@@ -1,5 +1,5 @@
 const CACHE='enchanted-cover-images-v1';
-const HOSTS=new Set(['covers.openlibrary.org','cdn.hachette.com.au','cdn.penguin.co.uk','images.harpercollins.com','mpd-biblio-covers.imgix.net','books.google.com','books.googleusercontent.com','images.penguinrandomhouse.com','res.cloudinary.com']);
+const HOSTS=new Set(['covers.openlibrary.org','covers.bksh.co','cdn.hachette.com.au','cdn.penguin.co.uk','images.harpercollins.com','mpd-biblio-covers.imgix.net','books.google.com','books.googleusercontent.com','images.penguinrandomhouse.com','res.cloudinary.com']);
 function allowed(r){try{let u=new URL(r.url);return r.method==='GET'&&r.destination==='image'&&u.protocol==='https:'&&HOSTS.has(u.hostname)&&(u.hostname!=='books.google.com'||u.pathname==='/books/content')}catch{return false}}
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('enchanted-cover-images-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
