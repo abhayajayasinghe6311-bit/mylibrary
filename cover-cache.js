@@ -1,0 +1,7 @@
+const CACHE='enchanted-cover-images-v1';
+const HOSTS=new Set(['covers.openlibrary.org','cdn.hachette.com.au','cdn.penguin.co.uk','images.harpercollins.com','mpd-biblio-covers.imgix.net','books.google.com','books.googleusercontent.com','images.penguinrandomhouse.com','res.cloudinary.com']);
+function allowed(r){try{let u=new URL(r.url);return r.method==='GET'&&r.destination==='image'&&u.protocol==='https:'&&HOSTS.has(u.hostname)&&(u.hostname!=='books.google.com'||u.pathname==='/books/content')}catch{return false}}
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith('enchanted-cover-images-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{if(!allowed(e.request))return;e.respondWith((async()=>{let c;try{c=await caches.open(CACHE);let hit=await c.match(e.request);if(hit)return hit}catch{}let response=await fetch(e.request);if(c&&(response.ok||response.type==='opaque')){try{await c.put(e.request,response.clone());let keys=await c.keys();for(let k of keys.slice(0,Math.max(0,keys.length-200)))await c.delete(k)}catch{}}return response})())});
+self.addEventListener('message',e=>{if(e.data?.type==='forget-cover'&&typeof e.data.url==='string')e.waitUntil(caches.open(CACHE).then(c=>c.delete(e.data.url)).catch(()=>{}))});
