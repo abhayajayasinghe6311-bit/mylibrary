@@ -252,9 +252,12 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .visual-volume.visual-front .shelf-front-model>.cover{display:block;width:100%;height:100%;max-height:none;object-fit:contain;aspect-ratio:auto;border-radius:1px 2px 2px 1px;box-shadow:none;filter:none;backface-visibility:hidden;position:relative}
 /* Colour-only diffusion from the cover; lettering and cover artwork are never used as visible spine detail. */
 .shelf-front-binding{position:absolute;right:100%;top:0;bottom:0;width:var(--binding-depth);transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;overflow:hidden;border-radius:2px 0 0 2px;background:linear-gradient(145deg,var(--spine-light),var(--spine-dark));box-shadow:inset 1px 0 1px #0006,inset -1px 0 1px #0008}
-/* Keep the earlier narrow cover-edge artwork, not the whole cover. Diffuse lettering while retaining local colours and texture. */
-.shelf-front-binding::before{content:'';position:absolute;inset:-7px -8px -7px -4px;background-image:var(--binding-art,none);background-size:auto 100%;background-position:left center;background-repeat:no-repeat;filter:blur(5.5px) saturate(1.12);pointer-events:none;z-index:0}
-.shelf-front-binding::after{content:'';position:absolute;inset:0;background-image:linear-gradient(90deg,#000a 0%,#0006 18%,#0003 43%,#0005 77%,#000a 93%,#ffffff28 100%),linear-gradient(180deg,#0003,#0005 50%,#0003);pointer-events:none;z-index:1}
+/* Actual artwork, not a shared pattern or blurred colour wash. Narrow full-height outer
+   cover margins exclude the central title/author region. Two cropped edge strips retain
+   individual cover details and meet beneath the original foil ornaments. */
+.shelf-front-binding::before,.shelf-front-binding::after{content:'';position:absolute;top:0;bottom:0;width:25.2%;background-repeat:no-repeat;background-size:100% 100%,100% 100%,auto 100%;pointer-events:none;z-index:0;transform:scaleX(2)}
+.shelf-front-binding::before{left:0;transform-origin:left center;background-image:linear-gradient(90deg,#000a,#0004 70%,#0003),linear-gradient(180deg,#0002,#0004 50%,#0002),var(--binding-art,none);background-position:center,center,left center}
+.shelf-front-binding::after{right:0;transform-origin:right center;background-image:linear-gradient(90deg,#0003,#0005 66%,#0009 94%,#ffffff28),linear-gradient(180deg,#0002,#0004 50%,#0002),var(--binding-art,none);background-position:center,center,right center}
 .binding-foil{position:absolute;z-index:2;inset:4px 3px;pointer-events:none;border:1px solid #e9cc8a99;border-radius:5px;background:linear-gradient(180deg,transparent 0 5%,#ebd199a0 5% 5.7%,transparent 5.7% 33%,#ebd19970 33% 33.7%,transparent 33.7% 66%,#ebd19970 66% 66.7%,transparent 66.7% 94%,#ebd199a0 94% 94.7%,transparent 94.7%);mask-image:linear-gradient(90deg,#0008,#000 22%,#000 78%,#0008)}
 .binding-foil:before,.binding-foil:after{position:absolute;left:0;right:0;text-align:center;color:#e1c58d;text-shadow:0 1px 2px #21150e;font:600 16px/1 Georgia,serif;background:transparent;content:'✧';padding:2px 0}
 .binding-foil:before{top:11%}.binding-foil:after{bottom:11%}
