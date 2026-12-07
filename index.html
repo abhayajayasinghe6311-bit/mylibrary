@@ -413,23 +413,35 @@ function frontBookArtwork(b,lazy=false){
  let uploaded=safeURL(b.spine),d=Number(b.depth),depth=Number.isFinite(d)&&d>0?Math.max(26,Math.min(38,d*11)):32;
  return `<span class="shelf-front-model" style="--binding-depth:${depth}px"><span class="shelf-front-binding" aria-hidden="true"><canvas class="binding-artwork" width="32" height="158" hidden></canvas>${uploaded?`<img class="binding-upload" src="${esc(uploaded)}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">`:''}</span>${cover(b,false,lazy)}</span>`
 }
-// Use tiny art-only corner patches, never stretch a title-width strip across the binding.
+// One continuous ornament sample per cover. Reflect vertically at tile boundaries
+// rather than joining unrelated corners; the artwork stays in its native aspect ratio.
 const frontBindingSources=new WeakMap();
-function bindingPatchPlan(w,h,outW,outH){
- let tiles=[],n=6,overlap=2,tileH=outH/n+overlap,sw=Math.min(w*.125,h*.105*outW/tileH),sh=sw*tileH/outW;
- // Cover typography is usually central; avoid the central band and bottom author line.
- let slots=[[0,.025],[1,.14],[0,.14],[1,.735],[0,.735],[1,.84]];
- for(let i=0;i<n;i++){let [side,y]=slots[i];tiles.push({sx:side?Math.max(0,w-sw-w*.008):w*.008,sy:Math.min(h-sh,h*y),sw,sh,dx:0,dy:i*outH/n-(i?overlap/2:0),dw:outW,dh:tileH,flip:!!side})}
+function bindingPatchPlan(w,h,outW,outH,title=''){
+ let key=String(title).toLowerCase(),side=0,top=.025,edge=.009,margin=.105,band=.19;
+ // These covers have lettering or a busy central illustration near the default corner.
+ // Pick the decorative margin, not the title; the general rule also serves new books.
+ if(key.includes('assistant to the villain')){side=1;top=.735;margin=.085;band=.105}
+ else if(key.includes('dawn of the firebird')){side=1;top=.025;margin=.105;band=.19}
+ else if(key.includes('the hurricane wars')){side=0;top=.035;margin=.10;band=.19}
+ else if(key.includes('the sun and the starmaker')){side=0;top=.02;margin=.09;band=.19}
+ else if(key.includes('the poison daughter')){side=0;top=.035;margin=.105;band=.19}
+ else if(key.includes('immortal origins')||key.includes('immortal secrets')){side=0;top=.02;margin=.10;band=.18}
+ let sw=Math.min(w*margin,h*band*outW/(outH*.35)),sh=Math.min(h*band,sw*outH*.72/outW);
+ if(!(sw>0&&sh>0))return [];
+ let sx=side?w-sw-w*edge:w*edge,sy=Math.min(h-sh,h*top),dh=sh*outW/sw,tiles=[];
+ // Reflection makes the adjoining pixels identical at each seam, without blur or overlays.
+ for(let i=0;i<Math.ceil(outH/dh);i++)tiles.push({sx,sy,sw,sh,dx:0,dy:i*dh,dw:outW,dh,flipX:!!side,flipY:!!(i%2)});
  return tiles
 }
 function paintFrontBinding(canvas,el){
  let src=el.currentSrc||el.src;if(frontBindingSources.get(canvas)===src&&!canvas.hidden)return;
  let ctx=canvas.getContext('2d');if(!ctx)return;
- let w=canvas.width,h=canvas.height,plan=bindingPatchPlan(el.naturalWidth,el.naturalHeight,w,h);
- // Drawing a loaded image is allowed even for cross-origin covers; no pixel readback or export.
+ let w=canvas.width,h=canvas.height,plan=bindingPatchPlan(el.naturalWidth,el.naturalHeight,w,h,el.alt||'');
+ if(!plan.length)return;
  try{
   ctx.clearRect(0,0,w,h);
-  for(let p of plan){ctx.save();if(p.flip){ctx.translate(w,0);ctx.scale(-1,1)}ctx.drawImage(el,p.sx,p.sy,p.sw,p.sh,p.dx,p.dy,p.dw,p.dh);ctx.restore()}
+  ctx.imageSmoothingEnabled=true;
+  for(let p of plan){ctx.save();ctx.translate(p.flipX?w:0,p.flipY?p.dy+p.dh:p.dy);ctx.scale(p.flipX?-1:1,p.flipY?-1:1);ctx.drawImage(el,p.sx,p.sy,p.sw,p.sh,0,0,p.dw,p.dh);ctx.restore()}
   frontBindingSources.set(canvas,src);canvas.hidden=false
  }catch{canvas.hidden=true;frontBindingSources.delete(canvas)}
 }
