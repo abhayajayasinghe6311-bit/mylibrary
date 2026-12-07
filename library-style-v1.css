@@ -245,11 +245,23 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .layout.sidebar-collapsed .sidebar .nav-group .nav button{padding:6px 0;min-height:30px;gap:0}
 .layout.sidebar-collapsed .sidebar .nav-group .nav button .sym{font-size:15px}
 }
-/* Left-only binding follows the painted cover, including contained images. */
-.visual-volume.visual-front{overflow:visible;isolation:isolate;box-shadow:none;border-radius:3px;border:0;background:transparent;appearance:none}
-.visual-volume.visual-front .cover{filter:drop-shadow(-2px 0 0 color-mix(in srgb,var(--spine-dark) 70%,#16121a));box-shadow:none;transition:filter 180ms ease}
+/* The fixed shelf slot contains a cover and a perpendicular left binding plane. */
+.visual-volume.visual-front{overflow:visible;isolation:isolate;box-shadow:none;border-radius:0;border:0;background:transparent;appearance:none;align-items:center;justify-content:flex-end;transform:none}
 .visual-volume.visual-front::before,.visual-volume.visual-front::after{content:none;display:none}
-.visual-front .cover{border-radius:inherit}
+.shelf-front-model{--front-height:158px;--front-ratio:.666667;--binding-depth:23px;display:block;position:relative;flex:none;width:min(calc(100% - 8px),calc(var(--front-height) * var(--front-ratio)));aspect-ratio:var(--front-ratio);max-height:100%;transform-origin:center bottom;transform-style:preserve-3d;transform:perspective(850px) rotateY(19deg);transition:transform 210ms ease;overflow:visible}
+.visual-volume.visual-front .shelf-front-model>.cover{display:block;width:100%;height:100%;max-height:none;object-fit:contain;aspect-ratio:auto;border-radius:1px 2px 2px 1px;box-shadow:none;filter:none;backface-visibility:hidden;position:relative}
+.shelf-front-binding{position:absolute;right:100%;top:0;bottom:0;width:var(--binding-depth);transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;overflow:hidden;border-radius:2px 0 0 2px;background-image:linear-gradient(90deg,#0008 0%,#ffffff17 20%,#0001 57%,#0007 100%),linear-gradient(180deg,#0002,#0004 50%,#0002),var(--binding-art,linear-gradient(145deg,var(--spine-light),var(--spine-dark)));background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,left center;background-repeat:no-repeat;box-shadow:inset 1px 0 1px #fff2,inset -1px 0 1px #0005}
+.binding-foil{position:absolute;inset:4px 2px;pointer-events:none;border-top:1px solid #e9cc8aa8;border-bottom:1px solid #e9cc8aa8;background:repeating-linear-gradient(180deg,transparent 0 10px,#ebd199a0 10px 11px,transparent 11px 13px);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.binding-foil:before,.binding-foil:after{position:absolute;left:0;right:0;text-align:center;color:#f4dba4;text-shadow:0 1px 2px #21150e;font:600 12px/1 Georgia,serif;background:#30202a66;content:'✧';padding:2px 0}
+.binding-foil:before{top:11%}.binding-foil:after{bottom:11%}
+.shelf-front-binding[data-motif="botanical"] .binding-foil:before{content:'❦'}.shelf-front-binding[data-motif="botanical"] .binding-foil:after{content:'❧'}
+.shelf-front-binding[data-motif="celestial"] .binding-foil:before{content:'☾'}.shelf-front-binding[data-motif="celestial"] .binding-foil:after{content:'✦'}
+.shelf-front-binding[data-motif="royal"] .binding-foil:before{content:'♜'}.shelf-front-binding[data-motif="royal"] .binding-foil:after{content:'◇'}
+.shelf-front-binding[data-motif="flame"] .binding-foil:before{content:'✷'}.shelf-front-binding[data-motif="flame"] .binding-foil:after{content:'⟡'}
+.shelf-front-binding[data-motif="woven"] .binding-foil:before{content:'❖'}.shelf-front-binding[data-motif="woven"] .binding-foil:after{content:'❖'}
+.shelf-front-binding .binding-upload{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.shelf-front-binding .binding-upload[hidden]{display:none}
+@media(max-width:650px){.shelf-front-model{--front-height:119px;width:min(calc(100% - 6px),calc(var(--front-height) * var(--front-ratio)))}.shelf-front-binding{width:calc(var(--binding-depth) * .75)}}
 .visual-genre-group+.visual-genre-group{margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent)}
 .visual-genre-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}
 .visual-genre-heading h3{font:normal 17px var(--serif);color:var(--gold);margin:0}.visual-genre-heading small{font-size:11px;color:var(--muted);text-align:right}
@@ -321,14 +333,17 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .layout.sidebar-collapsed .sidebar .nav-group .nav button{width:44px;margin-left:auto;margin-right:auto}
 .layout.sidebar-collapsed .sidefoot button{width:44px;margin-left:auto;margin-right:auto}
 }
-/* Lift up and right, turning toward the spine; no right-hand edge. */
-.visual-volume.visual-front,.book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transition:transform 180ms ease}
+/* Reverse movement: angled at rest, front-facing on hover or keyboard focus. */
+.book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transition:transform 180ms ease}
+@media(hover:hover) and (pointer:fine){
+.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none;filter:none;box-shadow:none;z-index:2}
+.visual-volume.visual-front:hover .shelf-front-model{transform:perspective(850px) rotateY(0deg)}
+}
+.visual-volume.visual-front:focus-visible .shelf-front-model{transform:perspective(850px) rotateY(0deg)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translate(5px,-7px) perspective(650px) rotateY(15deg);filter:none;box-shadow:none;z-index:2}
-.visual-volume.visual-front:hover .cover,.visual-volume.visual-front:focus-visible .cover{filter:drop-shadow(-7px 0 0 color-mix(in srgb,var(--spine-dark) 75%,#16121a))}
 .book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg);box-shadow:3px 8px 13px #0007;z-index:2}
 }
-@media(prefers-reduced-motion:reduce){.visual-volume.visual-front,.visual-volume.visual-front .cover,.book .cover-wrap [role="button"]{transition:none}.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.shelf-front-model,.book .cover-wrap [role="button"]{transition:none}}
 @media(max-width:370px){.shuffle-home-actions{grid-template-columns:1fr}.shuffle-home-actions select,.shuffle-home-actions button{font-size:13px}.shuffle-footer button{font-size:12px}}
 /* Offscreen rows retain their reserved layout while expensive cover painting is skipped. */
 @supports(content-visibility:auto){.enchanted-shelf{content-visibility:auto;contain-intrinsic-block-size:auto var(--shelf-reserved,208px)}}
@@ -359,7 +374,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 /* Natural cover proportions; consistent fixed-size slots and no flex compression. */
 .visual-volume.visual-front{width:112px;height:158px;min-width:112px;flex:0 0 112px;padding:0;background:transparent}
-.visual-volume.visual-front img.cover{display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center bottom;aspect-ratio:auto!important;transform:none!important;flex:none}
+.visual-volume.visual-front .shelf-front-model>img.cover{min-width:0;min-height:0;max-width:100%;max-height:100%;object-position:center bottom;transform:none;flex:none}
 
 @media(max-width:650px){.visual-volume.visual-front{width:84px;min-width:84px;flex-basis:84px;height:119px}}
 .series-import-panel{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--soft)}.series-import-title,.series-import-row span{display:grid;gap:3px}.series-import-title small,.series-import-row small{font-size:12px;color:var(--muted)}.series-import-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}.series-import-row input{width:auto;flex:none}.series-import-panel>.field,.series-import-panel>.checkrow{margin:10px 0}.series-import-panel button{margin-top:8px}
