@@ -248,11 +248,11 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 /* The fixed shelf slot contains a cover and a perpendicular left binding plane. */
 .visual-volume.visual-front{overflow:visible;isolation:isolate;box-shadow:none;border-radius:0;border:0;background:transparent;appearance:none;align-items:center;justify-content:flex-end;transform:none}
 .visual-volume.visual-front::before,.visual-volume.visual-front::after{content:none;display:none}
-.shelf-front-model{--front-height:158px;--front-ratio:.666667;--binding-depth:32px;display:block;position:relative;flex:none;width:min(calc(100% - 8px),calc(var(--front-height) * var(--front-ratio)));aspect-ratio:var(--front-ratio);max-height:100%;transform-origin:center center;transform-style:preserve-3d;transform:translateX(5px) rotateY(27deg);transition:transform 210ms ease;overflow:visible}
+.shelf-front-model{--front-height:158px;--front-ratio:.666667;--binding-depth:32px;display:block;position:relative;flex:none;width:min(calc(100% - 8px),calc(var(--front-height) * var(--front-ratio)));aspect-ratio:var(--front-ratio);max-height:100%;transform-origin:center 85%;transform-style:preserve-3d;transform:translateX(4px) perspective(1400px) rotateY(24deg);transition:transform 210ms ease;overflow:visible}
 .visual-volume.visual-front .shelf-front-model>.cover{display:block;width:100%;height:100%;max-height:none;object-fit:contain;aspect-ratio:auto;border-radius:1px 2px 2px 1px;box-shadow:none;filter:none;backface-visibility:hidden;position:relative}
-.shelf-front-binding{position:absolute;right:100%;top:0;bottom:0;width:var(--binding-depth);transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;overflow:hidden;border-radius:2px 0 0 2px;background-image:linear-gradient(90deg,#0008 0%,#ffffff17 20%,#0001 57%,#0007 100%),linear-gradient(180deg,#0002,#0004 50%,#0002),var(--binding-art,linear-gradient(145deg,var(--spine-light),var(--spine-dark)));background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,left center;background-repeat:no-repeat;box-shadow:inset 1px 0 1px #fff2,inset -1px 0 1px #0005}
+.shelf-front-binding{position:absolute;right:100%;top:0;bottom:0;width:var(--binding-depth);transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;overflow:hidden;border-radius:2px 0 0 2px;background-image:linear-gradient(90deg,#000a 0%,#0006 18%,#0003 43%,#0005 77%,#000a 93%,#ffffff28 100%),linear-gradient(180deg,#0003,#0005 50%,#0003),var(--binding-art,linear-gradient(145deg,var(--spine-light),var(--spine-dark)));background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,left center;background-repeat:no-repeat;box-shadow:inset 1px 0 1px #0006,inset -1px 0 1px #0008}
 .binding-foil{position:absolute;inset:4px 3px;pointer-events:none;border:1px solid #e9cc8a99;border-radius:5px;background:linear-gradient(180deg,transparent 0 5%,#ebd199a0 5% 5.7%,transparent 5.7% 33%,#ebd19970 33% 33.7%,transparent 33.7% 66%,#ebd19970 66% 66.7%,transparent 66.7% 94%,#ebd199a0 94% 94.7%,transparent 94.7%);mask-image:linear-gradient(90deg,#0008,#000 22%,#000 78%,#0008)}
-.binding-foil:before,.binding-foil:after{position:absolute;left:0;right:0;text-align:center;color:#f4dba4;text-shadow:0 1px 2px #21150e;font:600 16px/1 Georgia,serif;background:#30202a44;content:'✧';padding:2px 0}
+.binding-foil:before,.binding-foil:after{position:absolute;left:0;right:0;text-align:center;color:#e1c58d;text-shadow:0 1px 2px #21150e;font:600 16px/1 Georgia,serif;background:transparent;content:'✧';padding:2px 0}
 .binding-foil:before{top:11%}.binding-foil:after{bottom:11%}
 .shelf-front-binding[data-motif="botanical"] .binding-foil:before{content:'❦'}.shelf-front-binding[data-motif="botanical"] .binding-foil:after{content:'❧'}
 .shelf-front-binding[data-motif="celestial"] .binding-foil:before{content:'☾'}.shelf-front-binding[data-motif="celestial"] .binding-foil:after{content:'✦'}
@@ -337,9 +337,9 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transition:transform 180ms ease}
 @media(hover:hover) and (pointer:fine){
 .visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none;filter:none;box-shadow:none;z-index:2}
-.visual-volume.visual-front:hover .shelf-front-model{transform:translateX(0) rotateY(0deg)}
+.visual-volume.visual-front:hover .shelf-front-model{transform:translateX(0) perspective(1400px) rotateY(0deg)}
 }
-.visual-volume.visual-front:focus-visible .shelf-front-model{transform:translateX(0) rotateY(0deg)}
+.visual-volume.visual-front:focus-visible .shelf-front-model{transform:translateX(0) perspective(1400px) rotateY(0deg)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
 .book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg);box-shadow:3px 8px 13px #0007;z-index:2}
 }
