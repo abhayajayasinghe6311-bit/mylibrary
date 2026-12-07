@@ -245,9 +245,9 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .layout.sidebar-collapsed .sidebar .nav-group .nav button{padding:6px 0;min-height:30px;gap:0}
 .layout.sidebar-collapsed .sidebar .nav-group .nav button .sym{font-size:15px}
 }
-/* Subtle physical cover edge, not a perspective-distorted image. */
+/* Left-only binding follows the painted cover, including contained images. */
 .visual-volume.visual-front{overflow:visible;isolation:isolate;box-shadow:none;border-radius:3px;border:0;background:transparent;appearance:none}
-.visual-volume.visual-front img.cover{filter:none;box-shadow:none}
+.visual-volume.visual-front .cover{filter:drop-shadow(-2px 0 0 color-mix(in srgb,var(--spine-dark) 70%,#16121a));box-shadow:none;transition:filter 180ms ease}
 .visual-volume.visual-front::before,.visual-volume.visual-front::after{content:none;display:none}
 .visual-front .cover{border-radius:inherit}
 .visual-genre-group+.visual-genre-group{margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent)}
@@ -321,13 +321,14 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .layout.sidebar-collapsed .sidebar .nav-group .nav button{width:44px;margin-left:auto;margin-right:auto}
 .layout.sidebar-collapsed .sidefoot button{width:44px;margin-left:auto;margin-right:auto}
 }
-/* A subtle spineward turn without a protruding artificial binding. */
+/* Lift up and right, turning toward the spine; no right-hand edge. */
 .visual-volume.visual-front,.book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transition:transform 180ms ease}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg);filter:none;box-shadow:none;z-index:2}
+.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translate(5px,-7px) perspective(650px) rotateY(15deg);filter:none;box-shadow:none;z-index:2}
+.visual-volume.visual-front:hover .cover,.visual-volume.visual-front:focus-visible .cover{filter:drop-shadow(-5px 0 0 color-mix(in srgb,var(--spine-dark) 75%,#16121a))}
 .book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg);box-shadow:3px 8px 13px #0007;z-index:2}
 }
-@media(prefers-reduced-motion:reduce){.visual-volume.visual-front,.book .cover-wrap [role="button"]{transition:none}.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none}}
+@media(prefers-reduced-motion:reduce){.visual-volume.visual-front,.visual-volume.visual-front .cover,.book .cover-wrap [role="button"]{transition:none}.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none}}
 @media(max-width:370px){.shuffle-home-actions{grid-template-columns:1fr}.shuffle-home-actions select,.shuffle-home-actions button{font-size:13px}.shuffle-footer button{font-size:12px}}
 /* Offscreen rows retain their reserved layout while expensive cover painting is skipped. */
 @supports(content-visibility:auto){.enchanted-shelf{content-visibility:auto;contain-intrinsic-block-size:auto var(--shelf-reserved,208px)}}
