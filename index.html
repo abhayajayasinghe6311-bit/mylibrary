@@ -320,12 +320,12 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse at 55% 
 .layout.sidebar-collapsed .sidebar .nav-group .nav button{width:44px;margin-left:auto;margin-right:auto}
 .layout.sidebar-collapsed .sidefoot button{width:44px;margin-left:auto;margin-right:auto}
 }
-/* Flat at rest. Orthographic vertical-axis rotation reveals the left binding without pitching or lifting the book. */
+/* Keep the front cover at its natural proportions; suggest a turn with a narrow binding edge and shadow instead. */
 .visual-volume.visual-front,.book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transform-style:preserve-3d;transition:transform 180ms ease,box-shadow 180ms ease}
-.visual-volume.visual-front:before,.book .cover-wrap [role="button"]:before{content:'';position:absolute;top:1px;bottom:1px;left:-14px;width:14px;background:linear-gradient(90deg,#201922,var(--spine-dark,#5b4957) 65%,#30252f);border-radius:2px 0 0 2px;transform:rotateY(-90deg);transform-origin:right center;opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.visual-volume.visual-front:before,.book .cover-wrap [role="button"]:before{content:'';position:absolute;top:1px;bottom:1px;left:-5px;width:6px;background:linear-gradient(90deg,#201922,var(--spine-dark,#5b4957) 65%,#30252f);border-radius:2px 0 0 2px;transform:skewY(-9deg);transform-origin:right center;opacity:0;pointer-events:none;transition:opacity 180ms ease}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:rotateY(17deg);filter:none;box-shadow:3px 5px 9px #0005;z-index:2}
-.book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:rotateY(17deg);box-shadow:3px 5px 9px #0005;z-index:2}
+.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translateX(2px);filter:none;box-shadow:3px 5px 9px #0005;z-index:2}
+.book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translateX(2px);box-shadow:3px 5px 9px #0005;z-index:2}
 .visual-volume.visual-front:hover:before,.visual-volume.visual-front:focus-visible:before,.book .cover-wrap [role="button"]:hover:before,.book .cover-wrap [role="button"]:focus-visible:before{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.visual-volume.visual-front,.book .cover-wrap [role="button"]{transition:none}.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none}}
