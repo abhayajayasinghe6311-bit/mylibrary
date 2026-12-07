@@ -249,6 +249,10 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse at 55% 
 .visual-volume.visual-front{overflow:visible;isolation:isolate;box-shadow:2px 2px 0 color-mix(in srgb,var(--gold) 25%,#282125),4px 4px 8px #0005;border-radius:2px 4px 4px 2px}
 .visual-front:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 2px 0 2px #0005,inset -1px 0 1px #fff3,inset 0 1px 1px #fff2;background:linear-gradient(90deg,#0002 0%,transparent 5%,transparent 97%,#fff1 100%)}
 .visual-front .cover{border-radius:inherit}
+/* Remove the narrow light scan edge on this cover only; keep the saved image intact. */
+.visual-front:has(img.cover[alt="The Ballad of Never After cover" i]){background:#17151c}
+.visual-front img.cover[alt="The Ballad of Never After cover" i]{clip-path:inset(1.5px round 2px)}
+.visual-front:has(img.cover[alt="The Ballad of Never After cover" i]):after{box-shadow:inset 2px 0 2px #0005;background:none}
 .visual-genre-group+.visual-genre-group{margin-top:22px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent)}
 .visual-genre-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}
 .visual-genre-heading h3{font:normal 17px var(--serif);color:var(--gold);margin:0}.visual-genre-heading small{font-size:11px;color:var(--muted);text-align:right}
