@@ -324,9 +324,9 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 /* Lift up and right, turning toward the spine; no right-hand edge. */
 .visual-volume.visual-front,.book .cover-wrap [role="button"]{position:relative;transform-origin:center center;transition:transform 180ms ease}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translate(5px,-7px) perspective(650px) rotateY(15deg);filter:none;box-shadow:none;z-index:2}
+.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:translate(5px,-7px) perspective(650px) rotateY(15deg) scaleX(1.08);filter:none;box-shadow:none;z-index:2}
 .visual-volume.visual-front:hover .cover,.visual-volume.visual-front:focus-visible .cover{filter:drop-shadow(-5px 0 0 color-mix(in srgb,var(--spine-dark) 75%,#16121a))}
-.book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg);box-shadow:3px 8px 13px #0007;z-index:2}
+.book .cover-wrap [role="button"]:hover,.book .cover-wrap [role="button"]:focus-visible{transform:translate(2px,-5px) perspective(900px) rotateY(8deg) scaleX(1.05);box-shadow:3px 8px 13px #0007;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){.visual-volume.visual-front,.visual-volume.visual-front .cover,.book .cover-wrap [role="button"]{transition:none}.visual-volume.visual-front:hover,.visual-volume.visual-front:focus-visible{transform:none}}
 @media(max-width:370px){.shuffle-home-actions{grid-template-columns:1fr}.shuffle-home-actions select,.shuffle-home-actions button{font-size:13px}.shuffle-footer button{font-size:12px}}
