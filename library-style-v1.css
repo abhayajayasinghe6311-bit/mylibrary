@@ -253,9 +253,9 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 /* Colour-only diffusion from the cover; lettering and cover artwork are never used as visible spine detail. */
 .shelf-front-binding{position:absolute;right:100%;top:0;bottom:0;width:var(--binding-depth);transform-origin:right center;transform:rotateY(-90deg);backface-visibility:hidden;overflow:hidden;border-radius:2px 0 0 2px;background:linear-gradient(145deg,var(--spine-light),var(--spine-dark));box-shadow:inset 1px 0 1px #0006,inset -1px 0 1px #0008}
 /* Each binding borrows the very outer margins of its own cover. No added
-   symbols, title text or foil ornaments. Soft sampling avoids legible lettering;
+   symbols, title text or foil ornaments. Narrow edge sampling limits lettering;
    the shaded fold distinguishes the binding from the front cover. */
-.shelf-front-binding::before,.shelf-front-binding::after{content:'';position:absolute;top:-2px;bottom:-2px;width:20.4%;background-repeat:no-repeat;background-size:100% 100%,100% 100%,auto 100%;pointer-events:none;z-index:0;filter:blur(1.5px) saturate(.92) brightness(.87);transform:scaleX(2.5)}
+.shelf-front-binding::before,.shelf-front-binding::after{content:'';position:absolute;top:-2px;bottom:-2px;width:20.4%;background-repeat:no-repeat;background-size:100% 100%,100% 100%,auto 100%;pointer-events:none;z-index:0;filter:blur(.18px) saturate(.88) brightness(.86);transform:scaleX(2.5)}
 .shelf-front-binding::before{left:0;transform-origin:left center;background-image:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.11) 42%,rgba(0,0,0,.09)),linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.06) 50%,rgba(0,0,0,.04)),var(--binding-art,none);background-position:center,center,left center}
 .shelf-front-binding::after{right:0;transform-origin:right center;background-image:linear-gradient(90deg,rgba(0,0,0,.09),rgba(0,0,0,.13) 48%,rgba(0,0,0,.18) 73%,rgba(255,255,255,.12) 96%,rgba(255,255,255,.06)),linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.06) 50%,rgba(0,0,0,.04)),var(--binding-art,none);background-position:center,center,right center}
 /* Rounded binding transition: broad side shading and a soft reflected edge, not a dark border. */
